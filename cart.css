@@ -1,0 +1,95 @@
+body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #000, #222);
+            color: silver;
+            font-size: larger;
+            font-style: italic;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: bold;
+            color: gold;
+        }
+
+        .cart {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            background: #1c1c1c;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .item img {
+            width: 80px;
+            border-radius: 10px;
+            margin-right: 15px;
+        }
+
+        .item h3 {
+            margin: 0;
+            color: gold;
+        }
+
+        .item p {
+            margin: 5px 0 0 0;
+        }
+
+        .remove {
+            margin-left: auto;
+            font-size: 28px;
+            color: red;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .remove:hover {
+            background: red;
+            color: white;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            margin-top: 20px;
+            color: gold;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        #buyMsg {
+            position: fixed;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: gold;
+            color: black;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 30px;
+            display: none;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            text-align: center;
+        }

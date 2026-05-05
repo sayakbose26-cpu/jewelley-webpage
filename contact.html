@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+<header>Contact Us</header>
+
+<div class="container">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+
+    <button onclick="sendMsg()">Send Message</button>
+
+    <div class="msg" id="successMsg">
+        Message sent successfully ✔
+    </div>
+</div>
+
+<script>
+function sendMsg() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    if(name === "" || email === "" || message === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("successMsg").style.display = "block";
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("message").value = "";
+
+    setTimeout(() => {
+        document.getElementById("successMsg").style.display = "none";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+ body {
+     margin: 0;
+     font-family: Arial, sans-serif;
+     background-image: url(https://jdschoolofdesign.b-cdn.net/wp-content/uploads/2024/06/The-Timeless-Allure-of-Gold-Jewellery-Design-Trends-techniques-and-tradition-1.jpg);
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     min-height: 100vh;
+     color: white;
+ }
+
+ header {
+     text-align: center;
+     padding: 20px;
+     font-size: 28px;
+     color: gold;
+     font-weight: bold;
+     font-style: italic;
+ }
+
+ .container {
+     max-width: 600px;
+     margin: 50px auto;
+     background: #1c1c1c;
+     padding: 20px;
+     border-radius: 15px;
+     box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+ }
+
+ input,
+ textarea {
+     width: 100%;
+     padding: 6px;
+     margin-top: 20px;
+     border: none;
+     border-radius: 8px;
+     outline: none;
+ }
+
+ button {
+     margin-top: 15px;
+     width: 100%;
+     padding: 12px;
+     background: gold;
+     border: none;
+     border-radius: 10px;
+     font-weight: bold;
+     cursor: pointer;
+ }
+
+ button:hover {
+     background: #ffcc00;
+ }
+
+ .msg {
+     text-align: center;
+     margin-top: 15px;
+     color: lightgreen;
+     display: none;
+ }

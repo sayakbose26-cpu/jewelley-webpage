@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Jewellery</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(gold, silver);
+            padding: 20px;
+            text-align: center;
+            font-size: 30px;
+            color: black;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1c1c1c;
+            width: 220px;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background: #2a2a2a;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: gold;
+            margin: 10px 0 5px;
+        }
+
+        .card p {
+            color: #ccc;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 20px;
+            background: gold;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ffcc00;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 300px;
+        }
+
+        .popup-content img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .close {
+            margin-top: 10px;
+            background: red;
+            color: white;
+            padding: 8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #cartMsg {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: gold;
+            color: black;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+            display: none;
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+    </style>
+</head>
+<div id="cartMsg">Item added to cart 🛒</div>
+
+<body>
+
+    <header>
+        KANISHK JEWELS: Our Collections
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <img src="https://2.bp.blogspot.com/-GfmhIeHCgQE/UEQ3FuMWc_I/AAAAAAAAAB8/0NY9i0_NsKo/s1600/spiral+bridal+diamond+ring+gold+Jewellery.jpg"
+                alt="">
+            <h3>Gold Ring</h3>
+            <p>₹5,000</p>
+            <button
+                onclick="buy('Gold Ring','₹5,000','https://2.bp.blogspot.com/-GfmhIeHCgQE/UEQ3FuMWc_I/AAAAAAAAAB8/0NY9i0_NsKo/s1600/spiral+bridal+diamond+ring+gold+Jewellery.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.oL6gIqVqgYY2UQk6F7Hy6wHaHa?pid=Api&P=0&h=180" alt="">
+            <h3>Diamond Necklace</h3>
+            <p>₹25,000</p>
+            <button
+                onclick="buy('Diamond Necklace','₹25,000','https://tse1.mm.bing.net/th/id/OIP.oL6gIqVqgYY2UQk6F7Hy6wHaHa?pid=Api&P=0&h=180')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.YvBx7BmzaqerCGP2guU4aAHaHa?pid=Api&P=0&h=180" alt="">
+            <h3>Silver Bracelet</h3>
+            <p>₹3,000</p>
+            <button
+                onclick="buy('Silver Bracelet','₹3,000','https://tse2.mm.bing.net/th/id/OIP.YvBx7BmzaqerCGP2guU4aAHaHa?pid=Api&P=0&h=180')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.shopaccino.com/jewellery/products/the-classy-cushion-ruby-ring-669158_m.jpg" alt="">
+            <h3>Ruby Ring</h3>
+            <p>₹7,500</p>
+            <button
+                onclick="buy('Ruby Ring','₹7,500','https://cdn.shopaccino.com/jewellery/products/the-classy-cushion-ruby-ring-669158_m.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://img.magnific.com/premium-photo/gold-bracelets_521733-13636.jpg" alt="">
+            <h3>gold bracelet</h3>
+            <p>₹10,788</p>
+            <button
+                onclick="buy('gold bracelet','₹10,788','https://img.magnific.com/premium-photo/gold-bracelets_521733-13636.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://static.vecteezy.com/system/resources/previews/023/462/948/non_2x/elegant-diamond-chain-necklace-in-white-gold-photo.jpg"
+                alt="">
+            <h3>diamond chain</h3>
+            <p>₹17,500</p>
+            <button
+                onclick="buy('diamond chain','₹17,500','https://static.vecteezy.com/system/resources/previews/023/462/948/non_2x/elegant-diamond-chain-necklace-in-white-gold-photo.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse1.mm.bing.net/th?id=OIF.PTbPeAE%2fddE9K6Sa9mk1jw&pid=Api&P=0&h=180" alt="">
+            <h3>diamond Finger ring</h3>
+            <p>₹10,000</p>
+            <button
+                onclick="buy('Finger rings','₹10,000','https://tse1.mm.bing.net/th?id=OIF.PTbPeAE%2fddE9K6Sa9mk1jw&pid=Api&P=0&h=180')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://tse4.mm.bing.net/th/id/OIP._MaZyVB0ybDkPsD_srR9PwHaHo?pid=Api&P=0&h=180" alt="">
+            <h3>gold set</h3>
+            <p>₹30,000</p>
+            <button
+                onclick="buy('gold set','₹30,000','https://tse4.mm.bing.net/th/id/OIP._MaZyVB0ybDkPsD_srR9PwHaHo?pid=Api&P=0&h=180')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://wallpapers.com/images/hd/elegant-diamond-necklaceand-earrings-set-uavcm18c92a5ktj4.png"
+                alt="">
+            <h3>diamond sets</h3>
+            <p>₹70,000</p>
+            <button
+                onclick="buy('diamond sets','₹70,000','https://wallpapers.com/images/hd/elegant-diamond-necklaceand-earrings-set-uavcm18c92a5ktj4.png')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://www.thejewelleryeditor.com/media/images_thumbnails/filer_public_thumbnails/filer_public/62/d0/62d01a1c-c4e4-49be-b93b-075a69c9e8d0/jahan-diamond-earrings.jpg__1536x0_q75_crop-scale_subsampling-2_upscale-false.jpg"
+                alt="">
+            <h3>diamond earings</h3>
+            <p>₹30,000</p>
+            <button
+                onclick="buy('diamond earings','₹30,000','https://www.thejewelleryeditor.com/media/images_thumbnails/filer_public_thumbnails/filer_public/62/d0/62d01a1c-c4e4-49be-b93b-075a69c9e8d0/jahan-diamond-earrings.jpg__1536x0_q75_crop-scale_subsampling-2_upscale-false.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/originals/e7/51/a6/e751a6a6c9273483d80fa70fa6a097df.jpg" alt="">
+            <h3>neclace</h3>
+            <p>₹50,000</p>
+            <button
+                onclick="buy('neclace','₹50,000','https://i.pinimg.com/originals/e7/51/a6/e751a6a6c9273483d80fa70fa6a097df.jpg')">Buy
+                Now</button>
+        </div>
+
+        <div class="card">
+            <img src="https://www.tanishq.co.in/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw74cfe419/images/hi-res/501135OABAAB02_1.jpg"
+                alt="">
+            <h3>golden nose pin</h3>
+            <p>₹3,000</p>
+            <button
+                onclick="buy('golden nose pin','₹3,000','https://www.tanishq.co.in/on/demandware.static/-/Sites-Tanishq-product-catalog/default/dw74cfe419/images/hi-res/501135OABAAB02_1.jpg')">Buy
+                Now</button>
+        </div>
+
+    </div>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <img id="popupImg" src="">
+            <h3 id="popupName"></h3>
+            <p id="popupPrice"></p>
+            <button class="close" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function buy(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.push({ name, price, img });
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            let msg = document.getElementById("cartMsg");
+            msg.style.display = "block";
+
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 2000);
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

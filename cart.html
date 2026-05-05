@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+    <div id="buyMsg">Successfully bought ✔</div>
+
+    <header>Your Cart</header>
+
+    <div class="cart" id="cartBox"></div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let box = document.getElementById("cartBox");
+
+        function displayCart() {
+            box.innerHTML = "";
+            let total = 0;
+
+            if (cart.length === 0) {
+                box.innerHTML = "<h2>Your cart is empty</h2>";
+                return;
+            }
+
+            for (let i = 0; i < cart.length; i++) {
+                let item = cart[i];
+
+                let price = parseInt(item.price.replace(/[^0-9]/g, ""));
+                total += price;
+
+                box.innerHTML += `
+            <div class="item">
+                <img src="${item.img}">
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.price}</p>
+                </div>
+                <span class="remove" onclick="deleteItem(${i})">−</span>
+            </div>
+        `;
+            }
+
+            box.innerHTML += `<div class="total">Total: ₹${total}</div>`;
+            box.innerHTML += `<button onclick="clearCart()">Clear Cart</button>`;
+            box.innerHTML += `<div style="text-align:right; margin-top:2px;">
+        <button onclick="buyNow()">Buy Now</button>
+    </div>`;
+
+        }
+
+        function deleteItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            displayCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem("cart");
+            cart = [];
+            displayCart();
+        }
+
+        displayCart();
+
+        function buyNow() {
+            let msg = document.getElementById("buyMsg");
+
+            msg.style.display = "block";
+
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 2000);
+        }
+
+    </script>
+</body>
+
+</html>
